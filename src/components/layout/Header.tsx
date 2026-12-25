@@ -400,7 +400,7 @@ export const Header: React.FC = () => {
 
               {/* WhatsApp Green Pill Button */}
               <a
-                href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent('Hello Macrobia & Golis Expeditions, I would like to inquire about Somaliland tours.')}`}
+                href={`https://wa.me/${COMPANY_INFO.phoneRaw}?text=${encodeURIComponent('Hello Golis Expeditions, I would like to inquire about Somaliland tours.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat with us on WhatsApp"

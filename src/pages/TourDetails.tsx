@@ -295,9 +295,9 @@ export const TourDetails: React.FC = () => {
             </section>
           </div>
 
-          {/* Right Column: HornExplore Booking Widget & Tour Facts */}
-          <div className="lg:col-span-4 space-y-6">
-            {/* HornExplore Official Booking & Price Calculator */}
+          {/* Right Column: Booking Widget & Tour Facts */}
+          <div id="booking" className="lg:col-span-4 space-y-6 scroll-mt-24">
+            {/* Official Booking & Price Calculator */}
             <HornExploreBookingWidget
               tourTitle={tour.title}
               tourSlug={tour.slug}

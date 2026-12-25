@@ -317,6 +317,14 @@ export async function sendLeadSubmission(data: {
 }
 
 /**
+ * Strips PostgREST filter delimiters (, ( ) *) so search strings cannot alter
+ * or break the .or(...) filter expression syntax.
+ */
+export function sanitizePostgrestSearchTerm(raw: string): string {
+  return raw.trim().replace(/[,()*]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+/**
  * Fetches all inquiries with search, filter, and sorting
  */
 export async function fetchInquiries(options?: {
@@ -334,10 +342,10 @@ export async function fetchInquiries(options?: {
         query = query.eq('status', status);
       }
 
-      if (search.trim()) {
-        const s = search.trim();
+      const sanitizedSearch = sanitizePostgrestSearchTerm(search);
+      if (sanitizedSearch) {
         query = query.or(
-          `name.ilike.%${s}%,email.ilike.%${s}%,phone.ilike.%${s}%,inquiry_subject.ilike.%${s}%,message.ilike.%${s}%`
+          `name.ilike.%${sanitizedSearch}%,email.ilike.%${sanitizedSearch}%,phone.ilike.%${sanitizedSearch}%,inquiry_subject.ilike.%${sanitizedSearch}%,message.ilike.%${sanitizedSearch}%`
         );
       }
 

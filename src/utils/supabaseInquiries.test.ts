@@ -8,6 +8,7 @@ import {
   checkIsAdmin,
   filterAndSortInquiries,
   sendLeadSubmission,
+  sanitizePostgrestSearchTerm,
 } from '../lib/supabase.ts';
 
 test('submitInquiry records valid customer inquiries', async () => {
@@ -162,4 +163,16 @@ test('sendLeadSubmission saves lead inquiries cleanly when offline', async () =>
   assert.equal(result.success, true);
   assert.equal(result.dbSaved, true);
   assert.equal(result.data?.name, 'Booking Tester');
+});
+
+test('sanitizePostgrestSearchTerm strips PostgREST delimiters while preserving regular search terms', () => {
+  assert.equal(
+    sanitizePostgrestSearchTerm('  Sanaag,status.eq.Closed) (test*  '),
+    'Sanaag status.eq.Closed test'
+  );
+  assert.equal(
+    sanitizePostgrestSearchTerm('Xaawa is maacil 👍'),
+    'Xaawa is maacil 👍'
+  );
+  assert.equal(sanitizePostgrestSearchTerm(',()*'), '');
 });

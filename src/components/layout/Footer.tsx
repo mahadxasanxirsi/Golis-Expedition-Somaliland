@@ -76,7 +76,7 @@ export const Footer: React.FC = () => {
 
           <Link
             to="/tours"
-            aria-label="Explore tours - HornExplore tour packages"
+            aria-label="Explore tours - Golis Expeditions tour packages"
             className="inline-flex items-center gap-2 bg-[#C5A059] hover:bg-[#b08e4d] text-[#09231A] font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-md transition-all duration-200 shrink-0 hover:scale-105"
           >
             <span>Explore tours</span>
@@ -114,7 +114,7 @@ export const Footer: React.FC = () => {
                 noValidate
               >
                 <label htmlFor="footer-newsletter-email" className="sr-only">
-                  Enter Your Email for HornExplore monthly deals
+                  Enter Your Email for Golis Expeditions monthly deals
                 </label>
                 <div className="relative w-full">
                   <input
@@ -168,7 +168,7 @@ export const Footer: React.FC = () => {
       {/* 3. Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
-          {/* Footer Logo & "Find About Horn explore" */}
+          {/* Footer Logo & "Find About Golis Expeditions" */}
           <div className="lg:col-span-4 space-y-4">
             <Link
               to="/"

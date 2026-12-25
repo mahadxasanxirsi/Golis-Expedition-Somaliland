@@ -30,14 +30,9 @@ export const Tours: React.FC<ToursProps> = ({ defaultCountry }) => {
 
   // Sync if prop or search params change
   useEffect(() => {
-    if (defaultCountry) {
-      setSelectedCountry(defaultCountry);
-    } else {
-      const c = searchParams.get('country');
-      if (c) setSelectedCountry(c);
-      const r = searchParams.get('region');
-      if (r) setSelectedRegion(r);
-    }
+    setSelectedCountry(defaultCountry || searchParams.get('country') || 'all');
+    setSelectedRegion(searchParams.get('region') || 'all');
+    setSearchQuery(searchParams.get('q') || '');
   }, [defaultCountry, searchParams]);
 
   const categories = useMemo(() => {

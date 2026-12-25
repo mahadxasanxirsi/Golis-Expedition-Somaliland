@@ -762,7 +762,7 @@ export const Admin: React.FC = () => {
                   isLiveConnected ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'
                 }`}
               />
-              <span>{isLiveConnected ? 'Live Supabase Synced' : 'Database Connected'}</span>
+              <span>{isLiveConnected ? 'Live Supabase Synced' : 'Local Demo Mode'}</span>
             </span>
 
             <button

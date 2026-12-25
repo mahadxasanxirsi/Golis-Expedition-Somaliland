@@ -25,7 +25,7 @@ export const CorporateTravel: React.FC = () => {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [delegationSize, setDelegationSize] = useState('5-10');
-  const [serviceType, setServiceType] = useState('Logistics & Investment Consultant');
+  const [serviceType, setServiceType] = useState('Executive Delegation');
   const [requirements, setRequirements] = useState('');
 
   const [loading, setLoading] = useState(false);

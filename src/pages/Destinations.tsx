@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Compass,
   MapPin,
@@ -7,30 +8,60 @@ import {
   Ship,
   Mountain,
   Shield,
-  Layers,
-  Sparkles,
-  ArrowRight,
   ChevronRight,
 } from 'lucide-react';
-import { SectionHeading } from '../components/common/SectionHeading';
 import { DestinationCard } from '../components/destinations/DestinationCard';
 import { DESTINATIONS_DATA } from '../data/destinations';
 import { SOMALILAND_REGIONS, SomalilandRegion } from '../data/regions';
 import { COMPANY_INFO } from '../data/company';
 
+const REGION_FILTER_LIST = [
+  { id: 'all', label: 'All 6 Regions' },
+  { id: 'Maroodi-Jeeh Region', label: 'Maroodi-Jeeh' },
+  { id: 'Awdal Region', label: 'Awdal' },
+  { id: 'Sahil Region', label: 'Sahil' },
+  { id: 'Togdheer Region', label: 'Togdheer' },
+  { id: 'Sanaag Region', label: 'Sanaag' },
+  { id: 'Sool Region', label: 'Sool' },
+];
+
+function resolveRegionFilter(raw: string | null): string {
+  if (!raw) return 'all';
+  const normalized = raw.trim().toLowerCase().replace(/\s+region$/, '');
+  const match = REGION_FILTER_LIST.find(
+    (rf) =>
+      rf.id.toLowerCase() === raw.trim().toLowerCase() ||
+      rf.label.toLowerCase() === normalized
+  );
+  return match ? match.id : 'all';
+}
+
 export const Destinations: React.FC = () => {
-  const [selectedRegion, setSelectedRegion] = useState('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedRegion, setSelectedRegion] = useState(() =>
+    resolveRegionFilter(searchParams.get('region'))
+  );
   const [activeRegionInfo, setActiveRegionInfo] = useState<SomalilandRegion | null>(null);
 
-  const regionFilterList = [
-    { id: 'all', label: 'All 6 Regions' },
-    { id: 'Maroodi-Jeeh Region', label: 'Maroodi-Jeeh' },
-    { id: 'Awdal Region', label: 'Awdal' },
-    { id: 'Sahil Region', label: 'Sahil' },
-    { id: 'Togdheer Region', label: 'Togdheer' },
-    { id: 'Sanaag Region', label: 'Sanaag' },
-    { id: 'Sool Region', label: 'Sool' },
-  ];
+  useEffect(() => {
+    setSelectedRegion(resolveRegionFilter(searchParams.get('region')));
+  }, [searchParams]);
+
+  const handleSelectRegion = (regionId: string, scrollToGrid = false) => {
+    setSelectedRegion(regionId);
+    const params = new URLSearchParams(searchParams);
+    if (regionId === 'all') {
+      params.delete('region');
+    } else {
+      params.set('region', regionId);
+    }
+    setSearchParams(params);
+    if (scrollToGrid) {
+      document.getElementById('destinations-showcase')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const regionFilterList = REGION_FILTER_LIST;
 
   const filteredDestinations =
     selectedRegion === 'all'
@@ -161,7 +192,7 @@ export const Destinations: React.FC = () => {
                   type="button"
                   onClick={() => {
                     const match = regionFilterList.find((r) => r.label === reg.name);
-                    if (match) setSelectedRegion(match.id);
+                    if (match) handleSelectRegion(match.id, true);
                   }}
                   className="text-xs font-bold text-[#0F382A] hover:text-[#C5A059] flex items-center gap-1 transition-colors"
                 >
@@ -182,7 +213,7 @@ export const Destinations: React.FC = () => {
       </section>
 
       {/* 3. Interactive Regional Destination Showcase */}
-      <section className="space-y-6 pt-4 border-t border-slate-200">
+      <section id="destinations-showcase" className="space-y-6 pt-4 border-t border-slate-200 scroll-mt-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0F382A]">
@@ -204,7 +235,7 @@ export const Destinations: React.FC = () => {
                 key={rf.id}
                 type="button"
                 aria-pressed={selectedRegion === rf.id}
-                onClick={() => setSelectedRegion(rf.id)}
+                onClick={() => handleSelectRegion(rf.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                   selectedRegion === rf.id
                     ? 'bg-[#0F382A] text-white shadow-xs font-bold'

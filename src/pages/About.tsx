@@ -16,7 +16,7 @@ export const About: React.FC = () => {
             Headquarters: Asha Mall, Goljano, Hargeisa
           </span>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-display text-white">
-            About {COMPANY_INFO.name} Somaliland
+            About {COMPANY_INFO.brandName} Somaliland
           </h1>
           <p className="text-sm sm:text-base text-slate-200/90 leading-relaxed">
             {COMPANY_INFO.aboutText}

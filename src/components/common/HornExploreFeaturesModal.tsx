@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   Building,
@@ -138,7 +139,7 @@ const HotelsFlightsContent: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       <div className="bg-[#0F382A] text-white p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs font-bold text-[#C5A059] uppercase tracking-wider mb-1">
           <Plane className="w-4 h-4" />
-          <span>HornExplore Logistics & Travel Services</span>
+          <span>Golis Expeditions Logistics & Travel Services</span>
         </div>
         <h3 id="feature-modal-title" className="text-2xl font-bold font-display">
           Search Hotels & Flights in Somaliland
@@ -238,7 +239,7 @@ const HotelsFlightsContent: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                       href={`tel:${COMPANY_INFO.phoneRaw}`}
                       className="text-xs font-bold text-[#0F382A] hover:text-[#C5A059] inline-flex items-center gap-1 mt-1"
                     >
-                      <span>Book via HornExplore</span>
+                      <span>Book via Golis Expeditions</span>
                       <ChevronRight className="w-3 h-3" />
                     </a>
                   </div>
@@ -512,16 +513,19 @@ const PlanTripContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
 /* 3. Travel Deals View */
 const TravelDealsContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
+  const navigate = useNavigate();
+
   const deals = [
     {
-      title: 'HornExplore 31-Oct-2026 Special Departure',
+      title: 'Golis Expeditions 31-Oct-2026 Special Departure',
       rate: '$350',
       originalRate: '$400',
       savings: 'Save $50 per adult',
       childRate: '$180',
       destinations: 'Hargeisa, Laas Geel, Berbera',
-      badge: 'User Featured Deal',
+      badge: 'Featured Deal',
       dates: '31-Oct-2026',
+      href: '/tours/somaliland-discovery-tour',
     },
     {
       title: 'Daallo & Erigavo Mountain Explorer',
@@ -532,6 +536,7 @@ const TravelDealsContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       destinations: 'Erigavo, Daallo Forest, Mount Shimbiris',
       badge: 'Highland Special',
       dates: '15-Nov-2026',
+      href: '/tours/erigavo-daallo-mountain-trek',
     },
     {
       title: 'Zeila & Gulf of Aden Coastal Expedition',
@@ -542,6 +547,7 @@ const TravelDealsContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
       destinations: 'Zeila, Borama, Saadadin Archipelago',
       badge: 'Coast & Archipelago',
       dates: '01-Dec-2026',
+      href: '/tours/zeila-historical-journey',
     },
   ];
 
@@ -553,7 +559,7 @@ const TravelDealsContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
           <span>Exclusive Seasonal Offers</span>
         </div>
         <h3 id="feature-modal-title" className="text-2xl font-bold font-display">
-          HornExplore Travel Deals & Discounts
+          Golis Expeditions Travel Deals & Discounts
         </h3>
         <p className="text-xs text-slate-200 mt-1">
           Guaranteed departure discounts with all-inclusive 4x4 transport and SPU security.
@@ -591,8 +597,11 @@ const TravelDealsContent: React.FC<{ onClose: () => void }> = ({ onClose }) => {
               </div>
               <button
                 type="button"
-                onClick={onClose}
-                className="mt-1 text-xs bg-[#0F382A] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-[#164E3A]"
+                onClick={() => {
+                  onClose();
+                  navigate(`${deal.href}#booking`);
+                }}
+                className="mt-1 text-xs bg-[#0F382A] text-white px-3 py-1.5 rounded-lg font-bold hover:bg-[#164E3A] cursor-pointer"
               >
                 Book This Deal
               </button>
