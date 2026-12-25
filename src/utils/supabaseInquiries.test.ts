@@ -53,7 +53,18 @@ test('updateInquiryStatus updates an existing inquiry status', async () => {
   assert.equal(updatedItem?.status, 'Replied');
 });
 
-test('checkIsAdmin authorizes both mahdxasan0062@gmail.com and mahdxasan0062z@gmail.com', async () => {
+test('checkIsAdmin authorizes all allowlisted admin emails and rejects others', async () => {
+  const adminUserMahad = {
+    id: 'user-primary-admin-mahad',
+    email: '  MahadXasan0062z@gmail.com ',
+    app_metadata: {},
+    user_metadata: {},
+    aud: 'authenticated',
+    created_at: new Date().toISOString(),
+  } as any;
+
+  assert.equal(await checkIsAdmin(adminUserMahad), true);
+
   const adminUserZ = {
     id: 'user-primary-admin-z',
     email: 'mahdxasan0062z@gmail.com',

@@ -58,7 +58,7 @@ export const Admin: React.FC = () => {
   const [authLoading, setAuthLoading] = useState<boolean>(true);
 
   // Login form states
-  const [loginEmail, setLoginEmail] = useState<string>('mahdxasan0062@gmail.com');
+  const [loginEmail, setLoginEmail] = useState<string>(AUTHORIZED_ADMIN_EMAILS[0]);
   const [loginPassword, setLoginPassword] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [isAuthenticating, setIsAuthenticating] = useState<boolean>(false);
@@ -309,7 +309,7 @@ export const Admin: React.FC = () => {
           setLoginPassword('');
           navigate('/admin');
         } else {
-          setAuthError('Invalid credentials. Use mahdxasan0062@gmail.com and your password.');
+          setAuthError(`Invalid credentials. Use ${AUTHORIZED_ADMIN_EMAILS[0]} and your password.`);
         }
       }
     } catch (err: any) {
@@ -513,7 +513,7 @@ export const Admin: React.FC = () => {
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
                     required
-                    placeholder="mahdxasan0062@gmail.com"
+                    placeholder={AUTHORIZED_ADMIN_EMAILS[0]}
                     className="w-full pl-9 pr-3 py-2.5 text-xs sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:border-[#0F382A]"
                   />
                   <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
@@ -568,29 +568,24 @@ export const Admin: React.FC = () => {
             <div className="pt-4 border-t border-slate-100 flex flex-col gap-1.5 text-xs text-slate-500">
               <span className="font-medium">{isSupabaseConfigured ? 'Admin Email:' : 'Demo Fill:'}</span>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoginEmail('mahdxasan0062@gmail.com');
-                    setAuthError(null);
-                    if (!isSupabaseConfigured) setLoginPassword('admin123');
-                  }}
-                  className="text-[#0F382A] font-bold hover:underline cursor-pointer"
-                >
-                  mahdxasan0062@gmail.com
-                </button>
-                <span className="text-slate-300" aria-hidden="true">|</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLoginEmail('mahdxasan0062z@gmail.com');
-                    setAuthError(null);
-                    if (!isSupabaseConfigured) setLoginPassword('admin123');
-                  }}
-                  className="text-[#0F382A] font-bold hover:underline cursor-pointer"
-                >
-                  mahdxasan0062z@gmail.com
-                </button>
+                {AUTHORIZED_ADMIN_EMAILS.map((adminEmail, idx) => (
+                  <React.Fragment key={adminEmail}>
+                    {idx > 0 && (
+                      <span className="text-slate-300" aria-hidden="true">|</span>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginEmail(adminEmail);
+                        setAuthError(null);
+                        if (!isSupabaseConfigured) setLoginPassword('admin123');
+                      }}
+                      className="text-[#0F382A] font-bold hover:underline cursor-pointer"
+                    >
+                      {adminEmail}
+                    </button>
+                  </React.Fragment>
+                ))}
               </div>
             </div>
           </div>

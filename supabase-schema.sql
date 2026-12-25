@@ -33,7 +33,7 @@ create table if not exists public.admin_users (
 insert into public.admin_users (id, email, role)
 select id, lower(email), 'super_admin'
 from auth.users
-where lower(email) in ('mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com')
+where lower(email) in ('mahadxasan0062z@gmail.com', 'mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com')
 on conflict (id) do update set role = 'super_admin', email = excluded.email;
 
 -- 4. Auto-Sync Trigger: Automatically enroll admins whenever they sign up or confirm
@@ -44,7 +44,7 @@ security definer
 set search_path = public
 as $$
 begin
-  if lower(new.email) in ('mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com') then
+  if lower(new.email) in ('mahadxasan0062z@gmail.com', 'mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com') then
     insert into public.admin_users (id, email, role)
     values (new.id, lower(new.email), 'super_admin')
     on conflict (id) do update set role = 'super_admin', email = excluded.email;
@@ -76,13 +76,13 @@ as $$
     select 1 from public.admin_users
     where lower(email) = lower(coalesce(auth.jwt() ->> 'email', ''))
   )
-  -- 3. Direct match for authorized administrator emails (both with & without 'z')
-  or lower(coalesce(auth.jwt() ->> 'email', '')) in ('mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com')
+  -- 3. Direct match for authorized administrator emails
+  or lower(coalesce(auth.jwt() ->> 'email', '')) in ('mahadxasan0062z@gmail.com', 'mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com')
   -- 4. Direct match in auth.users by UUID
   or exists (
     select 1 from auth.users
     where id = auth.uid()
-      and lower(email) in ('mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com')
+      and lower(email) in ('mahadxasan0062z@gmail.com', 'mahdxasan0062@gmail.com', 'mahdxasan0062z@gmail.com')
   );
 $$;
 

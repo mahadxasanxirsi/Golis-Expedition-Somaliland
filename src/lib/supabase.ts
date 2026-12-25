@@ -63,6 +63,7 @@ export interface InquiryStats {
 
 // Authorized administrator emails
 export const AUTHORIZED_ADMIN_EMAILS = [
+  'mahadxasan0062z@gmail.com',
   'mahdxasan0062@gmail.com',
   'mahdxasan0062z@gmail.com',
 ];
